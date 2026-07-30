@@ -142,7 +142,10 @@ export function CalendarExpenseTable({
                     gap: "0.5rem",
                   }}
                 >
-                  <span>{getCategoryEmoji(expense.category)}</span>
+                  <span>
+                    {expense.category_emoji ||
+                      getCategoryEmoji(expense.category)}
+                  </span>
                   <span>{expense.category}</span>
                 </span>
               </td>
@@ -188,11 +191,12 @@ export function CalendarExpenseTable({
       >
         {editingExpense && (
           <ExpenseForm
+            isModalOpen={isEditModalOpen}
             initialData={{
               amount: editingExpense.amount.toString(),
               description: editingExpense.description,
-              category: editingExpense.category,
-              date: formatDate(new Date(editingExpense.date)),
+              category_id: editingExpense.category_id.toString(),
+              date: editingExpense.date,
             }}
             onSubmit={handleUpdate}
             onCancel={() => {
