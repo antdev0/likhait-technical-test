@@ -49,6 +49,10 @@ export function useExpenseForm({ initialData, onSubmit }: UseExpenseFormProps) {
       newErrors.date = "Date is required";
     }
 
+    if (formData.date > formatDate(new Date())) {
+      newErrors.date = "Date cannot be in the future";
+    }
+
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -72,7 +76,21 @@ export function useExpenseForm({ initialData, onSubmit }: UseExpenseFormProps) {
       });
       setErrors({});
     } catch (error) {
-      console.error("Form submission error:", error);
+      const errorData = error as { errors: { amount?: string[]; description?: string[]; category?: string[]; date?: string[] } };
+      const serverErrors: Partial<ExpenseFormData> = {};
+      if (errorData?.errors?.amount) {
+        serverErrors.amount = errorData.errors.amount[0];
+      }
+      if (errorData?.errors?.description) {
+        serverErrors.description = errorData.errors.description[0];
+      }
+      if (errorData?.errors?.category) {
+        serverErrors.category = errorData.errors.category[0];
+      }
+      if (errorData?.errors?.date) {
+        serverErrors.date = errorData.errors.date[0];
+      }
+      setErrors(serverErrors);
     } finally {
       setIsSubmitting(false);
     }
