@@ -2,11 +2,26 @@
  * Type definitions for the Expense Tracking System
  */
 
+export interface Category {
+  id: number;
+  name: string;
+  emoji: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface CategoryFormData {
+  name: string;
+  emoji: string;
+}
+
 export interface Expense {
   id: number;
   amount: number;
   description: string;
+  category_id: number;
   category: string;
+  category_emoji: string | null;
   date: string;
   created_at: string;
   updated_at: string;
@@ -15,8 +30,8 @@ export interface Expense {
 export interface ExpenseFormData {
   amount: string;
   description: string;
-  category: string;
   date: string;
+  category_id: string;
 }
 
 export interface MonthlySummary {
