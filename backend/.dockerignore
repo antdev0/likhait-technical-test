@@ -37,6 +37,9 @@
 # Ignore development files
 /.devcontainer
 
+# Ignore vendored gems (installed inside the image / named volume)
+/vendor/bundle
+
 # Ignore Docker-related files
 /.dockerignore
 /Dockerfile*
